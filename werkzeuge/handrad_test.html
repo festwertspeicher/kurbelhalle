@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Handrad-Test</title>
+<link rel="stylesheet" href="../css/handrad_test.css">
+</head>
+<body>
+<div class="wrap">
+  <h1>Handrad-Test</h1>
+  <p>Verbindet den Controller (Arduino Micro oder Mega) über Web Serial und zeigt jede Zeile, die ankommt, dazu Zählerstand, Tempo und Taster je Rad. Funktioniert nur in Chrome oder Edge am Computer, wenn die Datei lokal geöffnet ist.</p>
+
+  <div class="bar">
+    <button class="primary" id="con">Handrad verbinden</button>
+    <button id="dis" disabled>Trennen</button>
+    <button id="q" disabled>? Identifikation</button>
+    <button id="r" disabled>R Zähler auf 0</button>
+    <button id="s" disabled>S Status</button>
+    <span class="status"><span class="dot" id="dot"></span><span id="st">nicht verbunden</span></span>
+  </div>
+
+  <div class="checks" id="checks"></div>
+
+  <div class="wheels" id="wheels"></div>
+
+  <div class="row">
+    <strong>Empfangene Zeilen</strong>
+    <span class="bar">
+      <label><input type="checkbox" id="showE" checked> E-Zeilen anzeigen</label>
+      <button id="clr">Log leeren</button>
+    </span>
+  </div>
+  <div class="log" id="log" aria-live="polite"></div>
+  <p>Ohne Hardware: <kbd>Q</kbd>/<kbd>A</kbd>, <kbd>W</kbd>/<kbd>S</kbd>, <kbd>E</kbd>/<kbd>D</kbd> drehen, <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> drücken. Tastatur-Eingaben erscheinen im Log als „Tastatur: …“.</p>
+</div>
+
+<script src="../js/werkzeuge/handrad_test.js"></script>
+</body>
+</html>

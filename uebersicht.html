@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kurbelhalle · Spielübersicht</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Silkscreen:wght@400;700&family=VT323&display=swap">
+<link rel="stylesheet" href="css/uebersicht.css">
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <nav class="topnav"><a href="index.html">← Zur Spielwahl</a><a href="werkzeuge/handrad_test.html">Handrad-Test</a><a href="https://claude.ai/artifact/CG3Q3bC1f6GXyQ7VtdXVHm" target="_blank" rel="noopener">Game Design Dokument</a></nav>
+    <h1>Kurbelhalle</h1>
+    <p>Siebzehn Spiele und drei Kran-Varianten für bis zu vier Handräder, als laufende Vorschau. Zehn davon sind spielbar und grün markiert, die anderen sind noch Konzept. Jede Szene rendert in 1000 × 562 Pixeln und hat ihre eigene Palette; Rahmen und Spielerfarben bleiben überall gleich.</p>
+    <div class="seats">
+      <span class="seat" style="color:var(--red)">Rad 1 · Rot</span>
+      <span class="seat" style="color:var(--yel)">Rad 2 · Gelb</span>
+      <span class="seat" style="color:var(--blu)">Rad 3 · Blau</span>
+      <span class="seat" style="color:var(--grn)">Rad 4 · Grün</span>
+    </div>
+  </header>
+
+  <section>
+    <div class="head"><span class="num">4A</span><h2>Hafenkran</h2><span class="style">Hafen bei Nacht</span><span class="play">Spielbar</span></div>
+    <p>Eine Containerbrücke von oben, drei Leute steuern sie gemeinsam. Das Schiff hat acht Bays mit je vier Reihen. Die ersten vier sind schon beladen, die anderen vier füllt man mit 24 Containern, sechs je Farbe. Die Brücke fährt am Kai entlang und wählt damit die Spalte, die Katze läuft übers Schiff und wählt die Zeile, das Hubwerk senkt den Container in seine Zelle. Im Lager stehen Container in vier Farben. Die Bestückungstabelle gibt vor, welche Farbe in welches Feld gehört – es geht ums schnelle Zuordnen: richtige Farbe greifen, richtiges Feld finden, absetzen. Rechts unten zeigt der Bay-Plan den Querschnitt der Bay, über der die Brücke gerade steht: nebeneinander die Reihen von Backbord bis Steuerbord, übereinander die Lagen. Die Höhe ergibt sich aus der Reihenfolge, ein Container kann nur auf dem Boden oder auf einem anderen stehen. Hängt die falsche Farbe am Haken, lässt sie sich nicht absetzen – das Feld zeigt ein rotes Kreuz. Von oben sieht man die Höhe an der Lagenzahl, am Schatten und daran, dass hohe Stapel heller sind. Der Querschnitt kippt mit dem Schiff und zeigt die Krängung in Grad. Wird es zu einseitig beladen, beginnen ab 3° die Stapel zu wackeln – je höher gestapelt, desto schneller. Steigt die Krängung über 6°, kippen die oberen Container über Bord ins Hafenbecken, und das Spiel ist verloren. Ein Container auf der anderen Seite gleicht wieder aus. Die Uhr läuft, bis alle Container gestapelt sind. Wer unsauber absetzt – zu hart oder pendelnd –, bekommt 5 Sekunden Zeitstrafe.</p>
+    <div class="screen"><canvas id="c4a" width="1000" height="562" aria-label="Containerbrücke von oben belädt ein Schiff bei Nacht mit Containern in vier Farben, rechts unten der Bay-Plan als Querschnitt, der mit dem Schiff kippt"></canvas></div>
+    <ul class="legend">
+      <li><span class="sw" style="background:var(--red)"></span><b>Rad 1</b>Brücke fährt = Spalte · Knopf: verriegeln / lösen</li>
+      <li><span class="sw" style="background:var(--yel)"></span><b>Rad 2</b>Katze übers Schiff = Zeile · Knopf: verriegeln / lösen</li>
+      <li><span class="sw" style="background:var(--blu)"></span><b>Rad 3</b>Hubwerk · Knopf: verriegeln / lösen</li>
+      <li><span class="sw" style="background:var(--grn)"></span><b>Krängung</b>ab 3° wackeln die Stapel · über 6° fallen sie: verloren</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="head"><span class="num">Start</span><h2>Spielwahl</h2><span class="style">Kurbelhalle · Startbildschirm</span><span class="play">Spielbar</span></div>
+    <p>Der Startbildschirm: oben das Logo der Kurbelhalle, ein Messing-Handrad mit den vier Spielerfarben. Darunter stehen die Spiele als Reihe laufender Vorschaubilder; jedes Rad schiebt die Reihe weiter, ein Knopf startet das gewählte Spiel. Unten stehen Spielerzahl, Dauer, ob gegeneinander (PvP) oder miteinander (Koop) gespielt wird, und was jedes Rad tut. Die Räder rechts zeigen live, ob sie sich drehen.</p>
+    <div class="screen"><img src="bilder/uebersicht/spielwahl.png" width="1000" height="562" alt="Spielwahl der Kurbelhalle mit Logo, Vorschaubildern der Spiele und Radbelegung"><canvas id="c0b" width="1000" height="562" hidden aria-hidden="true"></canvas></div>
+    <ul class="legend">
+      <li><span class="sw" style="background:var(--red)"></span><b>Rad</b>Spiel wählen</li>
+      <li><span class="sw" style="background:var(--yel)"></span><b>Knopf</b>Spiel starten</li>
+      <li><span class="sw" style="background:var(--brass)"></span><b>Zwei Knöpfe 2 s</b>im Spiel zurück zur Spielwahl (oder Esc)</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="head"><span class="num">Einstieg</span><h2>Spielerauswahl</h2><span class="style">Beispiel Flammenhölle</span><span class="play">Spielbar</span></div>
+    <p>Jedes Spiel beginnt mit der Spielerauswahl, hier am Beispiel Flammenhölle mit vier Plätzen. Rot hat seine Figur bestätigt, Gelb und Blau wählen noch, Grün ist frei. Haben alle Eingestiegenen bestätigt, läuft ein Countdown von 3 Sekunden. Spiele mit festen Rollen pro Rad (Rausschrubben, Auf Sendung!, Baustellenballett, Schleusenwärter) starten stattdessen mit einem beliebigen Knopf.</p>
+    <div class="screen"><img src="bilder/uebersicht/spielerauswahl.png" width="1000" height="562" alt="Spielerauswahl von Flammenhölle mit vier Plätzen: einer bestätigt, zwei wählen ihre Figur, einer frei"></div>
+    <ul class="legend">
+      <li><span class="sw" style="background:var(--red)"></span><b>Knopf</b>einsteigen</li>
+      <li><span class="sw" style="background:var(--yel)"></span><b>Rad</b>Figur wählen</li>
+      <li><span class="sw" style="background:var(--blu)"></span><b>Knopf nochmal</b>Figur bestätigen</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="head"><span class="num">1</span><h2>Drift-Flitzer</h2><span class="style">Nachtstadt · Neon</span><span class="play">Spielbar</span></div>
+    <p>Ein kurviger Stadtkurs bei Nacht, mit Schikanen und Haarnadeln; die Kamera folgt dem Feld. Straßenlaternen werfen warme Lichtkreise auf den nassen Asphalt, auf den dunklen Dächern leuchten Oberlichter und Neonschilder, die Scheinwerfer der Autos leuchten voraus. In den Kurven stehen orange-weiße Baken und Pylonen, am Rand Tonnen, Container und ein Nachtbus. Unten rechts zeigt die Minikarte den ganzen Kurs.</p>
+    <div class="screen"><img src="bilder/uebersicht/driftflitzer.png" width="1000" height="562" alt="Screenshot aus dem Spiel: Drei Spielzeugautos auf einem grünen Spielteppich mit Straßen, die Kamera folgt"><canvas id="c1" width="1000" height="562" hidden aria-hidden="true"></canvas></div>
+    <ul class="legend">
+      <li><span class="sw" style="background:var(--red)"></span><b>Rad</b>Lenken: das Auto dreht sich mit</li>
+      <li><span class="sw" style="background:var(--yel)"></span><b>Knopf</b>Halten = Gas</li>
+      <li><span class="sw" style="background:var(--blu)"></span><b>Rennen</b>3 Runden, 1–4 Spieler</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="head"><span class="num">2</span><h2>Rausschrubben</h2><span class="style">Werkhalle der 80er</span><span class="play">Spielbar</span></div>
+    <p>Level 2 mit unterbrochenen Formen: gestricheltes Quadrat, Lochkreis, Nuten in drei Tiefen und ein Dreieck. Vor jedem Teilstück muss Z hoch, im Eilgang verfahren und auf die neue Tiefe eintauchen.</p>
+    <div class="screen"><img src="bilder/uebersicht/rausschrubben.png" width="1000" height="562" alt="Screenshot aus dem Spiel: Fräse arbeitet mehrere getrennte Formen in unterschiedlichen Tiefen ab"><canvas id="c2" width="1000" height="562" hidden aria-hidden="true"></canvas></div>
+    <ul class="legend">
+      <li><span class="sw" style="background:var(--red)"></span><b>Rad 1</b>X-Achse · Knopf: Spindel</li>
+      <li><span class="sw" style="background:var(--yel)"></span><b>Rad 2</b>Y-Achse · Knopf: ×1 / ×4</li>
+      <li><span class="sw" style="background:var(--blu)"></span><b>Rad 3</b>Z-Achse · Knopf: Z sicher</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="head"><span class="num">3</span><h2>Auf Sendung!</h2><span class="style">Fernsehen der 70er und 80er</span><span class="play">Spielbar</span></div>
+    <p>Eine Kamera, ein Bild, und das ist live. Rot schwenkt, Gelb neigt, Blau zoomt, jede Skala sitzt dort, wo ihre Achse wirkt. Der gestrichelte Rahmen zeigt, wo das Motiv stehen soll; im Tele-Auftrag läuft es dem Team gerade davon.</p>
+    <div class="screen"><img src="bilder/uebersicht/aufsendung.png" width="1000" height="562" alt="Screenshot aus dem Spiel: Ein großer Röhrenmonitor mit Live-Bild, umgeben von Skalen für Schwenk, Neigung und Zoom"><canvas id="c3" width="1000" height="562" hidden aria-hidden="true"></canvas></div>
+    <ul class="legend">
+      <li><span class="sw" style="background:var(--red)"></span><b>Rad 1</b>Pan (schwenken)</li>
+      <li><span class="sw" style="background:var(--yel)"></span><b>Rad 2</b>Tilt (neigen)</li>
+      <li><span class="sw" style="background:var(--blu)"></span><b>Rad 3</b>Zoom (Brennweite)</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="head"><span class="num">4</span><h2>Baustellenballett</h2><span class="style">Baustelle im Abendlicht</span><span class="play">Spielbar</span></div>
+    <p>Drei Leute steuern gemeinsam einen Turmdrehkran, von oben gesehen: Rad 1 schwenkt den Ausleger, Rad 2 fährt die Katze mit dem Haken rein und raus, Rad 3 hebt und senkt den Haken. Rechts oben steht der Bauplan mit fünf Lasten in fester Reihenfolge. Die gesuchte Last liegt bei der Anlieferung unten oder im Lager links und blinkt grün. Haken ganz herunterlassen, Knopf drücken, Last anheben, zum Zielfeld A, B oder C im Rohbau schwenken, dort ganz herunterlassen und wieder Knopf drücken. Abgesetzt werden kann nur, wenn die Last fast ruhig hängt. Ruckartiges Fahren und Wind bringen sie zum Pendeln. Wer hoch über dem Feld loslässt, wirft die Last ab. Tief hängende Lasten dürfen nicht über die Kollegen fahren und nicht gegen die Stützen stoßen. Je genauer und ruhiger abgesetzt, desto mehr Punkte. Sind alle fünf verbaut, ist Richtfest, und die übrige Zeit gibt Bonus. Nach fünf Minuten ist Feierabend.</p>
+    <div class="screen"><img src="bilder/uebersicht/baustellenballett.png" width="1000" height="562" alt="Screenshot aus dem Spiel: Turmdrehkran von oben mit Anlieferung, Lager, Rohbau mit Zielfeldern A, B, C und dem Bauplan"><canvas id="c4" width="1000" height="562" hidden aria-hidden="true"></canvas></div>
+    <ul class="legend">
+      <li><span class="sw" style="background:var(--red)"></span><b>Rad 1</b>Drehwerk: Ausleger schwenken</li>
+      <li><span class="sw" style="background:var(--yel)"></span><b>Rad 2</b>Katze: Haken rein / raus</li>
+      <li><span class="sw" style="background:var(--blu)"></span><b>Rad 3</b>Hubwerk: Haken hoch / runter · jeder Knopf: anschlagen / lösen</li>
+    </ul>
+  </section>
+
+  
+
+  <section>
+    <div class="head"><span class="num">4B</span><h2>Greifer-Glück</h2><span class="style">Kirmes bei Nacht</span><span class="new">Neu</span></div>
+    <p>Ein Kirmes-Greifautomat. Links, rechts, vor, zurück und das Seil werden von Hand gekurbelt. Eine Draufsicht gibt es nicht: Nur der Schatten des Greifers, der über die Kuscheltiere wandert, verrät die Tiefe. Rechts steht ein weinendes Kind und denkt an genau einen Hasen, blau, mit roter Schleife und Schlafaugen. Im Stapel liegen viele ähnliche Tiere, die sich nur in Farbe, Gesichtsform, Augen oder Schleife unterscheiden. Der Greifer pendelt nach, und wer auf einem schräg liegenden Tier aufsetzt, dem verdreht sich die Klaue: Beim ersten Versuch rutscht der Hase heraus, beim zweiten landet er in der Ausgabe, und das Kind strahlt.</p>
+    <div class="screen"><canvas id="c4b" width="1000" height="562" aria-label="Greifautomat mit Plüschtieren, Lichterkette und einem weinenden Kind, das sich einen bestimmten Hasen wünscht"></canvas></div>
+    <ul class="legend">
+      <li><span class="sw" style="background:var(--red)"></span><b>Rad 1</b>Greifer links / rechts</li>
+      <li><span class="sw" style="background:var(--yel)"></span><b>Rad 2</b>Greifer vor / zurück</li>
+      <li><span class="sw" style="background:var(--blu)"></span><b>Rad 3</b>Seil · Knopf: Klaue zu</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="head"><span class="num">4C</span><h2>Höhenrausch</h2><span class="style">Abendrot über der Stadt</span><span class="new">Neu</span></div>
+    <p>Ein Turm aus Fertigteilen, so hoch es geht. Jedes Teil kommt verdreht am Haken: Rad 3 dreht es über den Lastdreher gerade, Rad 1 bringt es über den Turm, Rad 2 setzt es weich ab. Mit jedem Stockwerk wird der Wind stärker und der Turm schwankt mehr.</p>
+    <div class="screen"><canvas id="c4c" width="1000" height="562" aria-label="Turm aus gestapelten Fertigteilen vor Abendhimmel, ein Kran senkt das nächste Teil"></canvas></div>
+    <ul class="legend">
+      <li><span class="sw" style="background:var(--red)"></span><b>Rad 1</b>Katze links / rechts</li>
+      <li><span class="sw" style="background:var(--yel)"></span><b>Rad 2</b>Hubwerk · Knopf: ausklinken</li>
+      <li><span class="sw" style="background:var(--blu)"></span><b>Rad 3</b>Lastdreher (Teil drehen)</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="head"><span class="num">5</span><h2>Schleusenwärter</h2><span class="style">Seitenschnitt in Kachel-Optik</span><span class="play">Spielbar</span></div>
+    <p>Eine Schleusentreppe im Querschnitt. Das Hausboot fährt bergab: Kammer für Kammer wird über die Schieber abgesenkt, erst dann öffnet das nächste Tor. Unten rechts wartet schon das nächste Boot.</p>
+    <div class="screen"><img src="bilder/uebersicht/schleusenwaerter.png" width="1000" height="562" alt="Screenshot aus dem Spiel: Seitenschnitt einer Schleusentreppe mit drei Kammern und Hausboot"><canvas id="c5" width="1000" height="562" hidden aria-hidden="true"></canvas></div>
+    <ul class="legend">
+      <li><span class="sw" style="background:var(--red)"></span><b>Rad 1</b>Schieber Kammer 1 · Knopf: Tor</li>
+      <li><span class="sw" style="background:var(--yel)"></span><b>Rad 2</b>Schieber Kammer 2 · Knopf: Tor</li>
+      <li><span class="sw" style="background:var(--blu)"></span><b>Rad 3</b>Schieber Kammer 3 · Knopf: Tor</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="head"><span class="num">6</span><h2>Hürdenhelden</h2><span class="style">Dorfsportfest der 80er</span><span class="play">Spielbar</span></div>
+    <p>Bis zu drei Läufer, jeder hat seinen eigenen Bildausschnitt, die Kamera sitzt nah dran. Wer schneller kurbelt, läuft schneller. Die Hürden stehen bei jedem Lauf anders, aber für alle gleich, und tauchen erst gut eine Sekunde vorher auf. Der Knopf löst den Sprung aus, die Weite wächst mit dem Tempo: Wer sauber abspringt, geht mit Schwungbein und Nachziehbein drüber. Wer zu früh oder zu spät springt, reißt die Hürde, stürzt und bleibt kurz liegen. Es gibt keine Puste und kein Tempolimit: Wer schneller kurbelt, läuft schneller. Jeder Läufer trägt den Kopf seiner gewählten Figur mit Stirnband in seiner Farbe. Gewertet wird die Zeit bis zur Ziellinie.</p>
+    <div class="screen"><img src="bilder/uebersicht/huerdenhelden.png" width="1000" height="562" alt="Screenshot aus dem Spiel: Drei Läufer mit Stirnband in drei Bildausschnitten, zwei springen gerade über eine Hürde, dahinter die Tribüne"><canvas id="c6" width="1000" height="562" hidden aria-hidden="true"></canvas></div>
+    <ul class="legend">
+      <li><span class="sw" style="background:var(--red)"></span><b>Rad</b>Vorwärts kurbeln = laufen</li>
+      <li><span class="sw" style="background:var(--yel)"></span><b>Knopf</b>Springen, Weite wächst mit Tempo · zu früh oder zu spät = Sturz</li>
+      <li><span class="sw" style="background:var(--blu)"></span><b>Tempo</b>kein Limit: schneller kurbeln = schneller laufen</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="head"><span class="num">7</span><h2>Gipfelretter</h2><span class="style">Alpen-Rettungsflug</span><span class="play">Spielbar</span></div>
+    <p>Ein Hubschrauber sinkt von selbst. Wer kurbelt, dreht den Rotor hoch und steigt. Vor dem Start bringen alle ihren Rotor auf mittlere Drehzahl, dann läuft der Countdown. Das Tal beginnt breit und ruhig und wird mit der Strecke immer wilder: steilere Hänge, mehr Felsnadeln, Strommasten und Seilbahnen, höheres Tempo. Bis zu vier fliegen dieselbe Strecke, Ziel ist, nicht abzustürzen. Leitungen und Seile sind nur dünne Linien und harmlos.</p>
+    <div class="screen"><img src="bilder/uebersicht/gipfelretter.png" width="1000" height="562" alt="Screenshot aus dem Spiel: Drei Hubschrauber fliegen durch ein verschneites Bergtal mit Seilbahn und Strommasten"><canvas id="c7" width="1000" height="562" hidden aria-hidden="true"></canvas></div>
+    <ul class="legend">
+      <li><span class="sw" style="background:var(--red)"></span><b>Rad</b>Kurbeln = Rotor hoch, steigen</li>
+      <li><span class="sw" style="background:var(--yel)"></span><b>Nicht kurbeln</b>Hubschrauber sinkt</li>
+      <li><span class="sw" style="background:var(--blu)"></span><b>Start</b>alle auf mittlere Drehzahl, dann Countdown</li>
+      <li><span class="sw" style="background:var(--grn)"></span><b>Gefahr</b>Fels, Masten, Gondeln · Seile nicht</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="head"><span class="num">8</span><h2>Dreipong</h2><span class="style">Schwarz-Weiß mit Farbsaum</span><span class="play">Spielbar</span></div>
+    <p>Pong im Dreieck: Jeder verteidigt eine Seite. Wer beim Treffer schnell kurbelt, gibt dem Ball Effet, er fliegt dann eine Kurve. In der Mitte schweben Extras: manche lohnt es sich abzuschießen (Umkehr für die anderen, größeres Pad), andere sollte man meiden (eigenes Pad wird kleiner). Das Spielfeld ist Schwarz-Weiß mit chromatischer Aberration, die bei Tempo und Toren stärker wird; Farbe tragen nur die Spieler: Avatar im farbigen Kasten und eine farbige Torlinie an der eigenen Seite.</p>
+    <div class="screen"><img src="bilder/uebersicht/dreipong.png" width="1000" height="562" alt="Screenshot aus dem Spiel: Schwarz-weißes Dreiecks-Pong mit drei Schlägern, Ball mit Leuchtspur und farbigen Spielerkästen"><canvas id="c8" width="1000" height="562" hidden aria-hidden="true"></canvas></div>
+    <ul class="legend">
+      <li><span class="sw" style="background:#fff"></span><b>Rad</b>Pad an der eigenen Seite bewegen</li>
+      <li><span class="sw" style="background:#fff"></span><b>Kurbeltempo</b>beim Treffer = Effet (Kurvenball)</li>
+      <li><span class="sw" style="background:#fff"></span><b>Knopf</b>Schmetterschlag, einmal pro Ballwechsel</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="head"><span class="num">9</span><h2>Klaus</h2><span class="style">Lagerhalle in Sicherheitsgelb</span><span class="new">Neu</span></div>
+    <p>Ein Gabelstapler mit Hecklenkung: Rot lenkt die Hinterräder, Gelb hebt und senkt die Gabel, Blau kurbelt Gas, vorwärts oder rückwärts. Beim Zurücksetzen schwenkt das Heck weit aus. Rechts zeigt die Seitenansicht immer das ausgewählte Hochregal mit seinen Ebenen und der gesuchten Palette, davor fährt der Stapler heran: Gabel auf Ebene 2 heben, einfahren, anheben, zurücksetzen, absenken und in die Ladezone bringen.</p>
+    <div class="screen"><canvas id="c9" width="1000" height="562" aria-label="Gabelstapler von oben in einer Lagerhalle, daneben Seitenansicht des ausgewählten Hochregals mit Stapler"></canvas></div>
+    <ul class="legend">
+      <li><span class="sw" style="background:var(--red)"></span><b>Rad 1</b>Hecklenkung · Knopf: Hupe</li>
+      <li><span class="sw" style="background:var(--yel)"></span><b>Rad 2</b>Gabel heben / senken · Knopf: neigen</li>
+      <li><span class="sw" style="background:var(--blu)"></span><b>Rad 3</b>Kurbeln = Fahrt, Richtung = vor / zurück</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="head"><span class="num">10</span><h2>Kutterkrieg</h2><span class="style">Seekarten-Optik</span><span class="play">Spielbar</span></div>
+    <p>Tron auf See: Jeder Kutter zieht sein Schleppnetz hinter sich her, und ein Netz ist eine Mauer. Wer in ein fremdes Netz fährt oder einen anderen Kutter rammt, verheddert sich, liegt 3 Sekunden fest und verliert sein eigenes Netz. Wer mit dem eigenen Netz eine Schleife schließt, fängt alle Fische darin. Das Rad ist das Ruder, also gibt es weiche Kurven statt rechter Winkel.</p>
+    <div class="screen"><img src="bilder/uebersicht/kutterkrieg.png" width="1000" height="562" alt="Screenshot aus dem Spiel: Seekarte mit drei Fischkuttern, die farbige Netzlinien hinter sich herziehen"><canvas id="c10" width="1000" height="562" hidden aria-hidden="true"></canvas></div>
+    <ul class="legend">
+      <li><span class="sw" style="background:var(--red)"></span><b>Rad</b>Ruder: wie stark der Kutter dreht</li>
+      <li><span class="sw" style="background:var(--yel)"></span><b>Knopf</b>Netz einholen</li>
+      <li><span class="sw" style="background:var(--blu)"></span><b>Ziel</b>wer die meisten Fische fängt, gewinnt</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="head"><span class="num">11</span><h2>Flammenhölle</h2><span class="style">Kleinstadt im Feuerschein</span><span class="play">Spielbar</span></div>
+    <p>Eine Neuinterpretation des Spielhallen-Klassikers mit dem Sprungtuch. Tiere erscheinen im Fenster des brennenden Tierheims und springen nach kurzer Zeit in festen Bögen nach rechts bis zum Rettungswagen. Ein bis vier Spieler teilen sich die Fangpunkte, das Tuch rastet an jedem Punkt ein. Schildkröten fliegen hoch und langsam, Hunde flach, Katzen dazwischen. Fällt ein Tier auf den Boden, gibt es Alarm: Es trottet beleidigt am Wagen vorbei, und die Absprünge pausieren. Bomben lässt man fallen, denn im Rettungswagen kostet eine Bombe ein Herz.</p>
+    <div class="screen"><img src="bilder/uebersicht/flammenhoelle.png" width="1000" height="562" alt="Screenshot aus dem Spiel: Brennendes Haus, Tiere fliegen in Bögen über drei Feuerwehrteams mit Sprungtüchern zum Rettungswagen"><canvas id="c11" width="1000" height="562" hidden aria-hidden="true"></canvas></div>
+    <ul class="legend">
+      <li><span class="sw" style="background:var(--red)"></span><b>Rad</b>Sprungtuch von Fangpunkt zu Fangpunkt</li>
+      <li><span class="sw" style="background:var(--yel)"></span><b>Bomben</b>fallen lassen, nie in den Wagen</li>
+      <li><span class="sw" style="background:var(--blu)"></span><b>Bereiche</b>höchstens 4 Fangpunkte pro Spieler</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="head"><span class="num">12</span><h2>Petri Heil</h2><span class="style">Teich im Querschnitt</span><span class="new">Neu</span></div>
+    <p>Angeln am Steg, der Teich in Seitenansicht. Jeder Angler läuft durch Wurf, Locken, Biss und Drill: Kraft beim Wurf dosieren, mit kleinen Zupfern locken, im grünen Fenster anhauen, dann einkurbeln und kurz nachlassen, wenn der Fisch zieht. Die Rute biegt sich mit der Schnurspannung, der Fang landet im Eimer. Tief unten zieht der Schatten des Kaiserkarpfens vorbei.</p>
+    <div class="screen"><canvas id="c12" width="1000" height="562" aria-label="Querschnitt eines Teichs mit drei Anglern auf dem Steg, Fischen und einem Hecht an der Leine"></canvas></div>
+    <ul class="legend">
+      <li><span class="sw" style="background:var(--red)"></span><b>Wurf</b>Knopf halten, Kurbel zurück, loslassen</li>
+      <li><span class="sw" style="background:var(--yel)"></span><b>Locken</b>kleine Zupfer vorwärts</li>
+      <li><span class="sw" style="background:var(--blu)"></span><b>Drill</b>schnell kurbeln, Spannung beachten</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="head"><span class="num">13</span><h2>Glück auf!</h2><span class="style">Weichenbaum im Grubenlicht</span><span class="new">Neu</span></div>
+    <p>Ein Weichenring im Bergwerk mit nur vier Lorenfarben. Jeder Spieler hat seinen eigenen Stollen und einen Baum aus drei Weichen mit drei farbigen Ausgängen. Jedem fehlt eine Farbe; solche Loren schickt man über das unterste Gleis zum nächsten Spieler, der dritte gibt über eine lange Rückführung wieder an den ersten ab. So hat jeder gleich viel zu tun und bekommt Loren von zwei Seiten.</p>
+    <div class="screen"><canvas id="c13" width="1000" height="562" aria-label="Drei Weichenbäume übereinander, farbige Loren rollen von links zu farbigen Ausgängen rechts"></canvas></div>
+    <ul class="legend">
+      <li><span class="sw" style="background:var(--red)"></span><b>Knopf</b>zur nächsten eigenen Weiche springen</li>
+      <li><span class="sw" style="background:var(--yel)"></span><b>Rad</b>gewählte Weiche hoch oder runter stellen</li>
+      <li><span class="sw" style="background:var(--blu)"></span><b>Übergabe</b>unterstes Gleis führt zum nächsten Spieler, im Kreis</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="head"><span class="num">14</span><h2>Rohrbruch</h2><span class="style">Kellerschnitt im Plakatstil</span><span class="new">Neu</span></div>
+    <p>Über drei Kellerräume laufen alte Rohre, und überall tropft es. Jeder Spieler fängt in seinem Keller mit einem Holzeimer in seiner Farbe die Tropfen, die es an Flanschen, Muffen und Rissen der Rohre gibt. Man kann in den Eimer hineinschauen und sieht, wie hoch das Wasser steht (zwei Grafiken zum Vergleich: A im Schnitt, B von schräg oben). Unten zeigt eine Reihe aus zehn Tropfen den Füllstand: blau ist gefüllt, grau ist noch frei, ein großer Tropfen füllt zwei. Ein voller Eimer wird schwer und langsam, über ihm blinkt VOLL!. Der Clou beim Ausgießen: Am Ausguss muss man den Knopf gedrückt halten, dann kippt der Eimer und es laufen drei Tropfen pro Sekunde heraus. Lässt man los, stellt man den Eimer wieder ab und kann zwischendurch weiter Tropfen fangen. Wer jetzt noch weiter fängt, dem läuft der Eimer über: das Wasser schwappt über den Rand, rinnt außen herunter und landet in der Pfütze. Ausgegossen wird am Ausguss an der Wand, dessen Rand über dem Wasser liegt. Was danebengeht, wird zur Pfütze, und die steigt. Kippt man den Eimer woanders aus, landet sein ganzer Inhalt auf dem Boden, und der Wasserspiegel steigt um genau so viel. Erwischt man dabei aus Versehen die Seite mit der Steckdose, funkt es, und das Licht flackert. Tief an der Wand sitzt eine Schuko-Steckdose unter einem Blitz-Warnschild: Kommt das Wasser ihr nahe, sprühen Funken. Erreicht es sie, gibt es einen grellen Blitz und einen Knall, das Licht im Keller geht aus – und für diesen Spieler ist das Spiel vorbei: Dort fallen keine Tropfen mehr, der Eimer bleibt stehen, und im dunklen Keller steht nur noch KURZSCHLUSS! GAME OVER. Sonst gibt es keine Texteinblendungen.</p>
+    <div class="screen"><canvas id="c14" width="1000" height="562" aria-label="Drei Kellerräume im Schnitt in flachen Farben, oben große Messing- und Gussrohre mit Leckstellen, unten aufgeschnittene Holzeimer in Spielerfarben"></canvas></div>
+    <div class="variants" role="group" aria-label="Eimer-Grafik zum Vergleichen" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-family:var(--f-display);font-size:13px;color:var(--muted)">Eimer-Grafik: <button type="button" data-drip-bucket="0" aria-pressed="true" onclick="window.DRIP_BUCKET=0;document.querySelectorAll('[data-drip-bucket]').forEach(b=>b.setAttribute('aria-pressed',String(b===this)))" style="font:inherit;background:var(--shadow);color:var(--cream);border:2px solid var(--brass-dk);padding:4px 10px;cursor:pointer">A · im Schnitt</button><button type="button" data-drip-bucket="1" aria-pressed="false" onclick="window.DRIP_BUCKET=1;document.querySelectorAll('[data-drip-bucket]').forEach(b=>b.setAttribute('aria-pressed',String(b===this)))" style="font:inherit;background:var(--shadow);color:var(--cream);border:2px solid var(--brass-dk);padding:4px 10px;cursor:pointer">B · von schräg oben</button></div>
+    <ul class="legend">
+      <li><span class="sw" style="background:var(--red)"></span><b>Rad</b>Eimer nach links oder rechts schieben</li>
+      <li><span class="sw" style="background:var(--yel)"></span><b>Knopf halten</b>am Ausguss ausgießen, 3 Tropfen pro Sekunde, loslassen unterbricht · woanders gekippt: alles in die Pfütze</li>
+      <li><span class="sw" style="background:var(--blu)"></span><b>Pfütze</b>steigt bei jedem verpassten Tropfen · erreicht sie die Steckdose: Kurzschluss, raus</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="head"><span class="num">15</span><h2>Nächster Halt</h2><span class="style">Altstadt-Postkarte der 50er</span><span class="play">Spielbar</span></div>
+    <p>Drei kurze Straßenbahnen, jede auf ihrer eigenen Strecke durch eine pastellfarbene Altstadt. Kurbeln beschleunigt, loslassen heißt ausrollen, und die Bahn braucht je nach Tempo eine ganze Strecke bis zum Stillstand. Der dunkle Bahnsteig im Vordergrund ist genau so lang wie die Bahn: Dort muss sie stehen, damit die Wartenden einsteigen können. Die Fahrgastanzeige oben rechts zeigt, wer schon an Bord ist, wer an der nächsten Haltestelle wartet und wie viele es am Ende insgesamt werden.</p>
+    <div class="screen"><img src="bilder/uebersicht/naechsterhalt.png" width="1000" height="562" alt="Screenshot aus dem Spiel: Drei Straßenbahnen in Spielerfarben auf eigenen Strecken durch die Altstadt, eine hält am Bahnsteig, eine fährt in den Hauptbahnhof ein"><canvas id="c15" width="1000" height="562" hidden aria-hidden="true"></canvas></div>
+    <ul class="legend">
+      <li><span class="sw" style="background:var(--red)"></span><b>Rad vorwärts</b>beschleunigen, je schneller desto länger der Bremsweg</li>
+      <li><span class="sw" style="background:var(--yel)"></span><b>Rad rückwärts</b>bremsen, im Stand langsam zurücksetzen</li>
+      <li><span class="sw" style="background:var(--blu)"></span><b>Knopf</b>Türen öffnen, nur wenn die Bahn am Bahnsteig steht · Ziel: Einfahrt in den Hauptbahnhof</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="head"><span class="num">16</span><h2>Sternendrift</h2><span class="style">Nebel in Magenta und Türkis</span><span class="play">Spielbar</span></div>
+    <p>Bis zu vier kleine Raketen in einem Asteroidenfeld, ganz ohne Waffen, vor wabernden Nebeln im Halbtonraster. Das Rad dreht das Schiff, der Knopf gibt Schub, und weil es im All keine Reibung gibt, driftet das Schiff weiter. Wer sammelt am meisten Sternenstaub, ohne getroffen zu werden?</p>
+    <div class="screen"><img src="bilder/uebersicht/sternendrift.png" width="1000" height="562" alt="Screenshot aus dem Spiel: Asteroidenfeld vor einem violett-türkisen Nebel mit drei Raketen in Spielerfarben"><canvas id="c16" width="1000" height="562" hidden aria-hidden="true"></canvas></div>
+    <ul class="legend">
+      <li><span class="sw" style="background:var(--red)"></span><b>Rad</b>Schiff drehen</li>
+      <li><span class="sw" style="background:var(--yel)"></span><b>Knopf</b>Schub, verbraucht Energie</li>
+      <li><span class="sw" style="background:var(--blu)"></span><b>Ziel</b>ausweichen und Sternenstaub sammeln</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="head"><span class="num">17</span><h2>Trockene Füße</h2><span class="style">Grachten im Abendrot</span><span class="play">Spielbar</span></div>
+    <p>Frei nach einem Handheld-Klassiker mit Gullydeckeln: Über einen Kanal führen drei Brücken, und jede hat zwei Lücken. Fußgänger laufen von beiden Seiten darüber und achten nicht auf den Weg. Jeder Spieler schiebt unter seiner Brücke ein Boot mit Holzplanke hin und her und stopft damit die Lücke, über die gerade jemand läuft. Wer danebenliegt, hört es platschen.</p>
+    <div class="screen"><img src="bilder/uebersicht/trockenefuesse.png" width="1000" height="562" alt="Screenshot aus dem Spiel: Kanal im Abendrot mit drei Steinbrücken voller Lücken, darunter Boote in Spielerfarben"><canvas id="c17" width="1000" height="562" hidden aria-hidden="true"></canvas></div>
+    <ul class="legend">
+      <li><span class="sw" style="background:var(--red)"></span><b>Rad</b>Boot unter der Brücke verschieben</li>
+      <li><span class="sw" style="background:var(--yel)"></span><b>Knopf</b>Hupe: Fußgänger bleiben kurz stehen</li>
+      <li><span class="sw" style="background:var(--blu)"></span><b>Platsch</b>3 Leben, dann ist die Brücke gesperrt</li>
+    </ul>
+  </section>
+
+  <footer>Bei den zehn spielbaren Spielen sind die Bilder echte Screenshots; die übrigen Szenen laufen als gezeichnete Vorschau ohne Eingabe. Spielen kann man die zehn markierten Spiele über die Spielwahl (index.html), mit Handrädern oder der Tastatur als Ersatz (Q/A, W/S, E/D, R/F und 1–4). Die Regeln im Detail stehen im Game Design Dokument „Handrad-Arcade – Spielkonzepte“.</footer>
+</div>
+
+<script src="js/sound/chip.js"></script>
+<script src="js/sound/spielwahl.js"></script>
+<script src="js/sound/driftflitzer.js"></script>
+<script src="js/sound/rausschrubben.js"></script>
+<script src="js/sound/aufsendung.js"></script>
+<script src="js/sound/baustellenballett.js"></script>
+<script src="js/sound/hafenkran.js"></script>
+<script src="js/sound/greiferglueck.js"></script>
+<script src="js/sound/hoehenrausch.js"></script>
+<script src="js/sound/schleusenwaerter.js"></script>
+<script src="js/sound/huerdenhelden.js"></script>
+<script src="js/sound/gipfelretter.js"></script>
+<script src="js/sound/dreipong.js"></script>
+<script src="js/sound/klaus.js"></script>
+<script src="js/sound/kutterkrieg.js"></script>
+<script src="js/sound/flammenhoelle.js"></script>
+<script src="js/sound/petriheil.js"></script>
+<script src="js/sound/glueckauf.js"></script>
+<script src="js/sound/rohrbruch.js"></script>
+<script src="js/sound/naechsterhalt.js"></script>
+<script src="js/sound/sternendrift.js"></script>
+<script src="js/sound/trockenefuesse.js"></script>
+<script src="js/uebersicht.js"></script>
+</body>
+</html>

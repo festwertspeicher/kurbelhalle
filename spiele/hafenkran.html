@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hafenkran · Kurbelhalle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&display=swap">
+<link rel="stylesheet" href="../css/spiel.css">
+</head>
+<body style="--accent:#e8b32a">
+<!-- Leiste: nur sichtbar, wenn die Seite allein geöffnet ist. In der Lobby (index.html) wird sie ausgeblendet. -->
+<div class="bar">
+  <b>HAFENKRAN</b>
+  <span id="msg">Tastatur: Q/A = Brücke, W/S = Katze, E/D = Hubwerk (E hoch, D runter) · 1/2/3 = verriegeln/lösen.</span>
+  <span class="btns">
+    <a class="btn" href="../index.html">← Spielwahl</a>
+    <a class="btn" href="../uebersicht.html" target="_blank" rel="noopener">Spielübersicht</a>
+    <a class="btn" href="https://claude.ai/artifact/CG3Q3bC1f6GXyQ7VtdXVHm" target="_blank" rel="noopener">Game Design Dokument</a>
+    <button id="con" type="button">Handrad verbinden</button>
+    <button id="mute" type="button">Ton an</button>
+    <button id="fs" type="button">Vollbild</button>
+  </span>
+</div>
+<div class="stage"><canvas id="g" width="1000" height="562" aria-label="Hafenkran"></canvas></div>
+<script src="../js/gemeinsam/helfer.js"></script>
+<script src="../js/gemeinsam/eingabe.js"></script>
+<script src="../js/sound/chip.js"></script>
+<script src="../js/sound/hafenkran.js"></script>
+<script src="../js/gemeinsam/kit.js"></script>
+<script src="../js/spiele/hafenkran.js"></script>
+</body>
+</html>

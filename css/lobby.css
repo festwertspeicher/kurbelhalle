@@ -1,0 +1,23 @@
+/* Lobby: Kopfleiste mit Verbindung und Ton, darunter eine 16:9-Bühne für Spielwahl oder Spiel */
+:root{--bg:#0e0d0b;--panel:#221d17;--line:#3d342a;--brass:#c9a24a;--cream:#efe6cf;--muted:#a59a82;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--cream);font-family:'Silkscreen',ui-monospace,monospace;display:flex;flex-direction:column;gap:10px;box-sizing:border-box;padding:12px max(16px,env(safe-area-inset-left,0px)) 12px max(16px,env(safe-area-inset-right,0px))}
+.bar{display:flex;gap:8px 16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.brand{display:flex;gap:12px;align-items:baseline;min-width:0}
+.brand b{font-size:16px;color:var(--brass);letter-spacing:.04em}
+#where{font-size:12px;color:var(--cream)}
+#status{font-size:11px;color:var(--muted);flex:1;min-width:120px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+button,.btn{font:inherit;font-size:12px;background:var(--panel);color:var(--cream);border:2px solid var(--line);padding:6px 10px;cursor:pointer}
+button:hover,.btn:hover{border-color:var(--brass)}
+button:focus-visible,.btn:focus-visible{outline:2px solid #f2c230;outline-offset:2px}
+.stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative}
+.screen{position:relative;aspect-ratio:1000/562;width:min(100%,calc((100vh - 90px)*1000/562));max-height:100%}
+#lobby,#game,#game iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+#lobby{image-rendering:crisp-edges;image-rendering:pixelated;touch-action:none;background:#000}
+#game[hidden],#lobby[hidden]{display:none}
+#hold{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:#0e0d0be6;border:2px solid var(--brass);padding:6px 12px;font-size:11px;z-index:2}
+#hold::after{content:"";display:block;height:4px;margin-top:6px;background:var(--brass);width:calc(var(--p,0)*100%)}
+#hold[hidden]{display:none}
+.btn{text-decoration:none;display:inline-block;line-height:1.2}
